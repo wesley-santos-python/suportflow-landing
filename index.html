@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SuportFlow — Atendimento com IA no WhatsApp e Instagram</title>
-<meta name="description" content="A IA que atende seus clientes 24h no WhatsApp: entende áudio, lê comprovantes, agenda sozinha e prova o resultado. Teste grátis.">
+<meta name="description" content="A IA que atende seus clientes 24h no WhatsApp: ouve áudio, lê comprovantes e fotos, agenda sozinha e prova o resultado. Teste grátis.">
+<meta property="og:title" content="SuportFlow — a IA que ouve, enxerga e nunca sai de férias">
+<meta property="og:description" content="Atendimento com IA no WhatsApp e Instagram. Entende áudio, lê comprovantes, agenda sozinha. Teste grátis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ═══════ CONFIG: troque estes 2 valores ═══════
-   1) SEU WHATSAPP no formato wa.me (só números, com 55): veja .wa-link href
-   2) A URL da sua demonstração ao vivo já está apontada para suportflow.floatech.app */
+/* ═══ CONFIG: WhatsApp = 557799482503 · Demos = suportflow.floatech.app ═══ */
 :root{
   --bg:#08090A; --bg2:#050506; --card:#131417; --line:#1F2024;
   --muted:#82858B; --ink:#F5F6F7; --cyan:#00E5C0; --cyan2:#00B8A9;
@@ -19,8 +19,8 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-b);
-  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-b);line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
 .bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none}
 .bg-mesh::before{content:'';position:absolute;inset:0;
   background:radial-gradient(700px 400px at 80% -5%,rgba(0,229,192,.06),transparent 60%),
@@ -29,89 +29,134 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-b);
   background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
     linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:54px 54px}
 .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
-section{padding:64px 0}
+section{padding:60px 0}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 
-/* tipografia */
-h1{font-family:var(--font-d);font-weight:600;letter-spacing:-.04em;line-height:1.08;
-  font-size:clamp(32px,7vw,54px)}
-h2{font-family:var(--font-d);font-weight:600;letter-spacing:-.03em;line-height:1.15;
-  font-size:clamp(26px,5vw,40px);margin-bottom:14px}
-.kicker{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:16px}
+h1{font-family:var(--font-d);font-weight:600;letter-spacing:-.04em;line-height:1.08;font-size:clamp(32px,7vw,54px)}
+h2{font-family:var(--font-d);font-weight:600;letter-spacing:-.03em;line-height:1.15;font-size:clamp(26px,5vw,40px);margin-bottom:14px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
 .sub{font-size:clamp(15px,2.4vw,19px);color:var(--muted);line-height:1.7;max-width:620px}
 .accent{color:var(--cyan)}
 .center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
 
-/* botões */
-.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:700;
-  font-size:15px;padding:15px 28px;border-radius:14px;text-decoration:none;cursor:pointer;
-  transition:transform .15s ease,box-shadow .15s ease;letter-spacing:-.01em}
-.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#08090A;
-  box-shadow:0 6px 22px rgba(0,229,192,.28)}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:700;font-size:15px;
+  padding:15px 28px;border-radius:14px;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;letter-spacing:-.01em}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#08090A;box-shadow:0 6px 22px rgba(0,229,192,.28)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,229,192,.4)}
 .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
 .btn svg{width:18px;height:18px;fill:currentColor}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.center .cta-row{justify-content:center}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.center .cta-row{justify-content:center}
 
-/* cabeçalho fixo */
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
-  background:rgba(8,9,10,.7);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;max-width:1080px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:9px}
-.brand svg{width:26px;height:26px}
-.brand span{font-family:var(--font-d);font-weight:500;letter-spacing:-.045em;font-size:17px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(8,9,10,.7);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:11px 22px;max-width:1080px;margin:0 auto}
+.logo-link{display:inline-flex;align-items:center;transition:opacity .2s}
+.logo-link:hover{opacity:.8}
+.logo-link img{height:30px;width:auto;display:block}
 .hd .btn{padding:10px 18px;font-size:13px}
-@media(max-width:560px){.hd .btn span{display:none}.hd .btn{padding:10px 12px}}
+@media(max-width:560px){.hd .btn span{display:none}.hd .btn{padding:10px 12px}.logo-link img{height:26px}}
 
-/* hero */
-.hero{padding-top:56px;padding-bottom:40px}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero{padding-top:52px;padding-bottom:34px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:30px}}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
-  border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--muted);margin-bottom:22px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(0,229,192,.8);
-  animation:pulse 2.2s infinite}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--muted);margin-bottom:22px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(0,229,192,.8);animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
-/* mock chat */
-.window{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);
-  box-shadow:0 30px 70px rgba(0,0,0,.5)}
+/* ═══ Janela / mockup ═══ */
+.window{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.floaty{animation:floaty 7s ease-in-out 1.2s infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .winbar{display:flex;align-items:center;gap:7px;padding:11px 15px;background:var(--card);border-bottom:1px solid var(--line)}
 .wd{width:10px;height:10px;border-radius:50%;background:#26272B}
 .wt{margin-left:8px;font-size:12px;color:var(--muted)}
-.chat{padding:18px 16px;display:flex;flex-direction:column;gap:9px;min-height:280px}
-.msg{max-width:82%;padding:10px 13px;border-radius:15px;font-size:13.5px;line-height:1.5;
-  opacity:0;transform:translateY(8px)}
-.msg.show{animation:in .4s cubic-bezier(.22,.9,.3,1.2) forwards}
-@keyframes in{to{opacity:1;transform:none}}
+.winlive{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* cabeçalho de conversa (igual ao painel real) */
+.chathead{display:flex;align-items:center;gap:10px;padding:9px 15px;background:var(--card);border-bottom:1px solid var(--line)}
+.avatarc{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;flex:none;background:linear-gradient(135deg,#0F8F7C,#0A6E60)}
+.chathead .cn{font-size:12.5px;font-weight:600;line-height:1.2}
+.chathead .cp{font-size:10px;color:var(--muted)}
+.stchip{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.stchip svg{width:11px;height:11px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-assumir{margin-left:8px;font-size:10px;font-weight:600;padding:4px 10px;border-radius:8px;background:rgba(92,200,255,.10);color:#5CC8FF}
+
+.chat{padding:18px 16px;display:flex;flex-direction:column;gap:9px;min-height:270px}
+.msg{max-width:82%;padding:10px 13px;border-radius:15px;font-size:13.5px;line-height:1.5;opacity:0;transform:translateY(9px) scale(.98)}
+.msg.show{animation:msgin .42s cubic-bezier(.22,.9,.3,1.2) forwards}
+@keyframes msgin{to{opacity:1;transform:none}}
 .msg.in{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
 .msg.out{align-self:flex-end;background:linear-gradient(135deg,#0F8F7C,#0A6E60);color:#fff;border-bottom-right-radius:5px}
 .msg .who{display:block;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--cyan);opacity:.85}
 .msg.in .who{color:var(--muted)}
-.audio{display:flex;align-items:center;gap:9px}
-.play{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none}
-.play svg{width:11px;height:11px;fill:#fff}
+.msgfoot{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:5px}
+.ticks{font-size:9px;letter-spacing:-.1em;opacity:.5}
+.msg.out.show .ticks{animation:tickb .4s ease 1.1s forwards}
+@keyframes tickb{to{color:#5CF2DD;opacity:1}}
+.typing{align-self:flex-end;display:none;gap:5px;padding:11px 15px;border-radius:15px;background:linear-gradient(135deg,#0F8F7C,#0A6E60);border-bottom-right-radius:5px}
+.typing.show{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:#EAFBF7;opacity:.5;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tp{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+/* áudio + transcrição digitada */
+.audio{display:flex;align-items:center;gap:9px;min-width:210px}
+.play{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none}
+.play svg{width:11px;height:11px;fill:currentColor}
 .wave{display:flex;align-items:center;gap:2px;height:22px}
-.wave i{width:3px;border-radius:2px;background:rgba(255,255,255,.7)}
+.wave i{width:3px;border-radius:2px;background:currentColor;opacity:.7}
 .msg.show .wave i{animation:wv 1s ease-in-out infinite alternate}
 @keyframes wv{from{transform:scaleY(.5)}to{transform:scaleY(1)}}
+.ia-label{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-top:9px;opacity:0;transition:opacity .4s}
+.msg.show .ia-label{opacity:.9}
+.ia-label .dot{width:5px;height:5px}
+.transcricao{display:block;font-size:11.5px;color:var(--muted);border-left:2px solid var(--line);padding:5px 9px;margin-top:6px;font-style:italic;min-height:30px}
+.caret{display:inline-block;width:1px;height:11px;background:var(--cyan);vertical-align:-1px;animation:pulse 1s infinite}
+/* comprovante + escaneamento */
+.recibo-wrap{display:block;position:relative;width:225px;max-width:100%}
+.recibo{display:block;background:#F5F6F7;color:#141519;border-radius:10px;padding:11px 13px;font-size:10.5px;line-height:1.55;position:relative;overflow:hidden}
+.recibo b{display:block;font-size:11px;margin-bottom:3px}
+.recibo .ok{color:#0B8A6B;font-weight:700}
+.recibo hr{border:none;border-top:1px dashed #C9CBD1;margin:6px 0}
+.scanline{position:absolute;left:0;right:0;height:40px;top:-46px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,229,192,.3),transparent);opacity:0}
+.msg.show .scanline{animation:scan 1.6s ease-in-out .8s 2}
+@keyframes scan{0%{top:-46px;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:105%;opacity:0}}
+.extract{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.exchip{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;padding:5px 9px;border-radius:8px;background:rgba(0,229,192,.08);border:1px solid rgba(0,229,192,.25);color:var(--ink);opacity:0;transform:translateX(-8px);transition:.45s ease}
+.exchip svg{width:11px;height:11px;stroke:var(--cyan);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.msg.show .exchip{opacity:1;transform:none}
+.msg.show .exchip:nth-child(1){transition-delay:2.2s}.msg.show .exchip:nth-child(2){transition-delay:2.5s}.msg.show .exchip:nth-child(3){transition-delay:2.8s}
 
-/* cards */
+/* ═══ Dashboard (Resultados) ═══ */
+.dash{padding:18px 18px 20px}
+.dash .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}
+.dash .kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px}
+.dash .kpi .v{font-family:var(--font-d);font-weight:700;font-size:20px;letter-spacing:-.02em}
+.dash .kpi .t{font-size:9px;color:var(--muted);margin-top:3px;line-height:1.35}
+.dash h5{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
+.barchart{display:flex;align-items:flex-end;gap:6px;height:100px}
+.barchart i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,rgba(0,229,192,.85),rgba(0,184,169,.5));height:0;transition:height .9s cubic-bezier(.22,.8,.3,1)}
+.in .barchart i{height:var(--h)}
+.in .barchart i:nth-child(1){transition-delay:.05s}.in .barchart i:nth-child(2){transition-delay:.13s}.in .barchart i:nth-child(3){transition-delay:.21s}.in .barchart i:nth-child(4){transition-delay:.29s}.in .barchart i:nth-child(5){transition-delay:.37s}.in .barchart i:nth-child(6){transition-delay:.45s}.in .barchart i:nth-child(7){transition-delay:.53s}.in .barchart i:nth-child(8){transition-delay:.61s}.in .barchart i:nth-child(9){transition-delay:.69s}.in .barchart i:nth-child(10){transition-delay:.77s}
+.donutrow{display:flex;align-items:center;gap:14px;margin-top:15px}
+.donut{transform:rotate(-90deg)}
+.donut .track{fill:none;stroke:var(--line);stroke-width:7}
+.donut .val{fill:none;stroke:var(--cyan);stroke-width:7;stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4;transition:stroke-dashoffset 1.4s ease .6s}
+.in .donut .val{stroke-dashoffset:35.9}
+.donutlegend{font-size:11px;color:var(--muted);line-height:1.6}.donutlegend b{color:var(--ink);font-family:var(--font-d);font-size:15px}
+
 .grid{display:grid;gap:16px}
-.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
-@media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent),var(--card);
-  border:1px solid var(--line);border-radius:18px;padding:24px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1.05fr .95fr;align-items:center}
+@media(max-width:760px){.g3{grid-template-columns:1fr}}
+@media(max-width:860px){.g2{grid-template-columns:1fr;gap:28px}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent),var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
 .fic{width:42px;height:42px;border-radius:12px;background:var(--cyan-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
 .fic svg{width:20px;height:20px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card h3{font-family:var(--font-d);font-size:17px;font-weight:600;margin-bottom:7px;letter-spacing:-.01em}
 .card p{font-size:14px;color:var(--muted);line-height:1.6}
+.tags{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+.tag2{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--muted)}
+.tag2 svg{width:15px;height:15px;stroke:var(--cyan);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* comparação */
 .cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
 .cmp td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 .cmp tr:last-child td{border-bottom:none}
@@ -119,11 +164,9 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
 .cmp .no{color:#FF6B6B;opacity:.85}.cmp .yes{color:var(--cyan)}
 @media(max-width:620px){.cmp td{padding:10px 10px;font-size:12.5px}}
 
-/* stats */
 .stat .n{font-family:var(--font-d);font-weight:700;letter-spacing:-.03em;font-size:clamp(32px,6vw,44px);line-height:1}
 .stat .l{font-size:13px;color:var(--muted);margin-top:8px}
 
-/* planos */
 .plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
 .plan.hot{border-color:rgba(0,229,192,.4);box-shadow:0 0 40px rgba(0,229,192,.07)}
 .plan .tag{position:absolute;top:-11px;left:24px;background:var(--cyan);color:#08090A;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
@@ -135,7 +178,6 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
 .plan li svg{width:15px;height:15px;stroke:var(--cyan);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-top:2px}
 .plan li b{color:var(--ink)}
 
-/* segmentos */
 .segs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 @media(max-width:760px){.segs{grid-template-columns:repeat(2,1fr)}}
 .seg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center;text-decoration:none;color:var(--ink);transition:.25s}
@@ -143,47 +185,40 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
 .seg svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
 .seg span{display:block;font-size:13px;font-weight:600}
 .seg small{color:var(--muted);font-size:10.5px}
+.seg .live{display:inline-flex;align-items:center;gap:5px;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);margin-top:9px;font-weight:600}
 
-/* cta final */
 .final{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:52px 28px;text-align:center;margin:20px 0}
 
 footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
-.footbrand{display:inline-flex;align-items:center;gap:9px;margin-bottom:8px}
-.footbrand svg{width:24px;height:24px}.footbrand span{font-family:var(--font-d);font-weight:500;letter-spacing:-.045em;font-size:16px;color:var(--ink)}
+footer img{height:26px;margin-bottom:10px;opacity:.9}
 
-/* botão flutuante whatsapp (mobile) */
-.float-wa{position:fixed;right:16px;bottom:16px;z-index:30;background:linear-gradient(135deg,var(--cyan),var(--cyan2));
-  color:#08090A;border-radius:999px;padding:14px 20px;font-family:var(--font-d);font-weight:700;font-size:14px;
-  text-decoration:none;box-shadow:0 8px 26px rgba(0,229,192,.4);display:inline-flex;align-items:center;gap:8px}
+.float-wa{position:fixed;right:16px;bottom:16px;z-index:30;background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#08090A;border-radius:999px;padding:14px 20px;font-family:var(--font-d);font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 8px 26px rgba(0,229,192,.4);display:inline-flex;align-items:center;gap:8px}
 .float-wa svg{width:18px;height:18px;fill:currentColor}
 </style>
 </head>
 <body>
 <div class="bg-mesh"></div>
 
-<!-- ═══ MENISCO reutilizável (símbolo) ═══ -->
-<svg width="0" height="0" style="position:absolute"><defs><g id="menisco">
-  <circle cx="32" cy="20" r="6.5" fill="#F5F6F7"/><path d="M13 42 Q32 51 51 42" stroke="#F5F6F7" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-</g></defs></svg>
-
 <header>
   <div class="hd">
-    <div class="brand"><svg viewBox="0 0 64 64"><use href="#menisco"/></svg><span>floatech</span></div>
-    <a class="btn btn-primary wa-link" href="https://wa.me/557799482503?text=Quero%20saber%20mais%20sobre%20o%20SuportFlow">
+    <a class="logo-link" href="https://floatech.app" target="_blank" title="Ir para floatech.app">
+      <img src="floatech-logo.png" alt="Floatech">
+    </a>
+    <a class="btn btn-primary" href="https://wa.me/557799482503?text=Quero%20saber%20mais%20sobre%20o%20SuportFlow">
       <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>
       <span>Falar no WhatsApp</span>
     </a>
   </div>
 </header>
 
-<!-- ═══ HERO ═══ -->
+<!-- HERO -->
 <section class="hero"><div class="wrap"><div class="hero-grid">
   <div class="reveal">
     <span class="pill"><span class="dot"></span> Atendimento com IA · WhatsApp e Instagram</span>
     <h1>O atendente que <span class="accent">ouve</span>, <span class="accent">enxerga</span> e nunca sai de férias.</h1>
     <p class="sub" style="margin-top:20px">Sua IA atende os clientes 24 horas por dia: entende áudio, lê comprovantes e fotos, agenda sozinha e prova o resultado em números. Você cuida da estratégia.</p>
     <div class="cta-row">
-      <a class="btn btn-primary wa-link" href="https://wa.me/557799482503?text=Quero%20montar%20minha%20IA%20no%20WhatsApp">
+      <a class="btn btn-primary" href="https://wa.me/557799482503?text=Quero%20montar%20minha%20IA%20no%20WhatsApp">
         <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>
         Montar a minha grátis
       </a>
@@ -192,56 +227,107 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
     <p style="font-size:12.5px;color:var(--muted);margin-top:16px">Teste grátis, sem cartão. Cancele quando quiser.</p>
   </div>
   <div class="reveal">
-    <div class="window">
-      <div class="winbar"><span class="wd"></span><span class="wd"></span><span class="wd"></span><span class="wt">WhatsApp · seu negócio</span></div>
-      <div class="chat" id="chat">
+    <div class="window floaty">
+      <div class="winbar"><span class="wd"></span><span class="wd"></span><span class="wd"></span><span class="wt">SuportFlow · Conversas</span><span class="winlive"><span class="dot"></span> ao vivo</span></div>
+      <div class="chathead"><span class="avatarc">L</span><span><span class="cn">Larissa</span><br><span class="cp">+55 · WhatsApp</span></span>
+        <span class="stchip"><svg viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>IA</span></div>
+      <div class="chat" data-chat>
         <div class="msg in"><span class="who">Cliente · áudio</span>
           <span class="audio"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
           <span class="wave"><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:11px"></i><i style="height:18px"></i><i style="height:8px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:16px"></i></span></span>
+          <span class="ia-label"><span class="dot"></span> IA transcrevendo</span>
+          <span class="transcricao" data-type="“Oi, tem horário pra corte e luzes na sexta?”"><span class="caret"></span></span>
         </div>
-        <div class="msg out"><span class="who">IA · SuportFlow</span>Oi! Sim, temos sexta às 14h ou 16h. Qual prefere? 💇</div>
+        <div class="typing"><i></i><i></i><i></i></div>
+        <div class="msg out"><span class="who">IA · SuportFlow</span>Oi, Larissa! Sexta tem 14h ou 16h — corte + luzes leva ~3h. Qual prefere?<span class="msgfoot"><span class="ticks">✓✓</span></span></div>
         <div class="msg in"><span class="who">Cliente</span>14h fica ótimo!</div>
-        <div class="msg out"><span class="who">IA · SuportFlow</span>Agendado ✅ Sexta às 14h. Te envio um lembrete um dia antes!</div>
+        <div class="typing"><i></i><i></i><i></i></div>
+        <div class="msg out"><span class="who">IA · SuportFlow</span>Agendado ✅ Sexta às 14h. Te envio um lembrete um dia antes!<span class="msgfoot"><span class="ticks">✓✓</span></span></div>
       </div>
     </div>
   </div>
 </div></div></section>
 
-<!-- ═══ DIFERENCIAIS ═══ -->
+<!-- OUVE (áudio) -->
+<section><div class="wrap"><div class="grid g2">
+  <div class="reveal">
+    <p class="kicker">Diferencial exclusivo</p>
+    <h2>Seu cliente manda áudio.<br><span class="accent">A IA escuta.</span></h2>
+    <p class="sub">No Brasil, o cliente adora mandar áudio — e a maioria dos robôs trava no primeiro. O SuportFlow transcreve, entende o pedido e resolve na hora, como um atendente de verdade.</p>
+    <div class="tags">
+      <span class="tag2"><span class="dot" style="width:6px;height:6px"></span> transcrição nativa por IA</span>
+      <span class="tag2"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> responde ao que foi dito, não a um menu</span>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="window">
+      <div class="winbar"><span class="wd"></span><span class="wd"></span><span class="wd"></span><span class="wt">SuportFlow · Conversas</span><span class="winlive"><span class="dot"></span> ao vivo</span></div>
+      <div class="chat" data-chat>
+        <div class="msg in"><span class="who">Cliente · áudio 0:12</span>
+          <span class="audio"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="wave"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:23px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:8px"></i><i style="height:14px"></i></span></span>
+          <span class="ia-label"><span class="dot"></span> IA transcrevendo</span>
+          <span class="transcricao" data-type="“Queria remarcar minha consulta de amanhã pra semana que vem, pode ser?”"><span class="caret"></span></span>
+        </div>
+        <div class="typing"><i></i><i></i><i></i></div>
+        <div class="msg out"><span class="who">IA · SuportFlow</span>Claro! Sua consulta de amanhã às 10h pode ir para segunda às 11h ou quarta às 15h30. Qual fica melhor?<span class="msgfoot"><span class="ticks">✓✓</span></span></div>
+        <div class="msg in"><span class="who">Cliente</span>Segunda às 11 🙏</div>
+        <div class="typing"><i></i><i></i><i></i></div>
+        <div class="msg out"><span class="who">IA · SuportFlow</span>Prontinho — remarcada para segunda às 11h. Até lá!<span class="msgfoot"><span class="ticks">✓✓</span></span></div>
+      </div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ENXERGA (comprovante) -->
+<section><div class="wrap"><div class="grid g2">
+  <div class="reveal">
+    <div class="window">
+      <div class="winbar"><span class="wd"></span><span class="wd"></span><span class="wd"></span><span class="wt">SuportFlow · Conversas</span><span class="winlive"><span class="dot"></span> ao vivo</span></div>
+      <div class="chat" data-chat>
+        <div class="msg out"><span class="who">IA · SuportFlow</span>Fechou! Picanha 600g + Coca 2L = R$ 120. Chave PIX: pedidos@fogoebrasa.com.br<span class="msgfoot"><span class="ticks">✓✓</span></span></div>
+        <div class="msg in"><span class="who">Cliente · imagem</span>
+          <span class="recibo-wrap"><span class="recibo"><b>Comprovante de transferência</b>PIX enviado <span class="ok">✓ concluído</span><hr>Valor <b style="display:inline">R$ 120,00</b><br>Para: Fogo &amp; Brasa Ltda.<br>Hoje às 20h12<span class="scanline"></span></span></span>
+          <span class="ia-label"><span class="dot"></span> IA lendo o comprovante</span>
+          <span class="extract">
+            <span class="exchip"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Valor: R$ 120,00</span>
+            <span class="exchip"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Destinatário confere</span>
+            <span class="exchip"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Status: concluído</span>
+          </span>
+        </div>
+        <div class="typing"><i></i><i></i><i></i></div>
+        <div class="msg out"><span class="who">IA · SuportFlow</span>Pagamento de R$ 120,00 confirmado, André! Pedido na grelha — sai em ~50 min. 🔥<span class="msgfoot"><span class="ticks">✓✓</span></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="reveal">
+    <p class="kicker">Visão de máquina, olhar de atendente</p>
+    <h2>Fotos e comprovantes.<br><span class="accent">A IA lê e confere.</span></h2>
+    <p class="sub">Comprovante de PIX, foto de produto, referência: a IA analisa a imagem, extrai o que importa e dá sequência ao atendimento — sem “recebi seu arquivo, aguarde um atendente”.</p>
+    <div class="tags">
+      <span class="tag2"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> confere valor e data em comprovantes</span>
+      <span class="tag2"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> mandou a foto do produto? busca no catálogo</span>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- DIFERENCIAIS -->
 <section><div class="wrap">
   <div class="center reveal" style="margin-bottom:36px">
     <p class="kicker">Não é "mais um chatbot"</p>
     <h2>Ele não responde. Ele <span class="accent">resolve.</span></h2>
   </div>
   <div class="grid g3">
-    <div class="card reveal">
-      <div class="fic"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></div>
-      <h3>Entende áudio</h3><p>Seu cliente prefere falar a digitar. A IA transcreve o áudio e responde ao que foi dito — onde os robôs comuns travam.</p>
-    </div>
-    <div class="card reveal">
-      <div class="fic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
-      <h3>Lê imagem e comprovante</h3><p>Comprovante de PIX, foto de produto, referência: a IA analisa a imagem, confere o valor e dá sequência ao atendimento.</p>
-    </div>
-    <div class="card reveal">
-      <div class="fic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-      <h3>Agenda e lembra</h3><p>Marca o horário, confere a vaga (sem overbooking) e envia lembrete na véspera — reduz falta e não perde o cliente.</p>
-    </div>
-    <div class="card reveal">
-      <div class="fic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
-      <h3>Chama você quando importa</h3><p>Detecta pagamento, urgência ou cliente irritado e avisa a sua equipe na hora — com alerta e som no painel.</p>
-    </div>
-    <div class="card reveal">
-      <div class="fic"><svg viewBox="0 0 24 24"><path d="M2 3h6l2 4-3 2a12 12 0 0 0 6 6l2-3 4 2v6a2 2 0 0 1-2 2A18 18 0 0 1 2 5a2 2 0 0 1 2-2z"/></svg></div>
-      <h3>Conhece o seu negócio</h3><p>Você treina a IA com seus preços, catálogo e regras — em minutos, colando a URL do seu site. Ela nunca inventa.</p>
-    </div>
-    <div class="card reveal">
-      <div class="fic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
-      <h3>Prova o resultado</h3><p>Painel mensal: quanto a IA resolveu sozinha, horas economizadas e a nota dos clientes. Resultado em número, não em promessa.</p>
-    </div>
+    <div class="card reveal"><div class="fic"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></div><h3>Entende áudio</h3><p>Transcreve a mensagem de voz e responde ao que foi dito — onde os robôs comuns travam.</p></div>
+    <div class="card reveal"><div class="fic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div><h3>Lê imagem e comprovante</h3><p>Analisa a foto recebida, confere o valor do PIX e dá sequência sozinha ao atendimento.</p></div>
+    <div class="card reveal"><div class="fic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Agenda e lembra</h3><p>Marca o horário, confere a vaga (sem overbooking) e lembra o cliente na véspera.</p></div>
+    <div class="card reveal"><div class="fic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Chama você quando importa</h3><p>Detecta pagamento, urgência ou cliente irritado e avisa sua equipe na hora, com alerta e som.</p></div>
+    <div class="card reveal"><div class="fic"><svg viewBox="0 0 24 24"><path d="M2 3h6l2 4-3 2a12 12 0 0 0 6 6l2-3 4 2v6a2 2 0 0 1-2 2A18 18 0 0 1 2 5a2 2 0 0 1 2-2z"/></svg></div><h3>Conhece o seu negócio</h3><p>Você treina com seus preços e catálogo em minutos, colando a URL do site. Ela nunca inventa.</p></div>
+    <div class="card reveal"><div class="fic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><h3>Prova o resultado</h3><p>Painel mensal: quanto resolveu sozinha, horas economizadas e a nota dos clientes.</p></div>
   </div>
 </div></section>
 
-<!-- ═══ COMPARAÇÃO ═══ -->
+<!-- COMPARAÇÃO -->
 <section><div class="wrap">
   <div class="center reveal" style="margin-bottom:30px"><h2>Chatbot comum <span style="color:var(--muted)">×</span> <span class="accent">SuportFlow</span></h2></div>
   <div class="card reveal" style="padding:6px 6px">
@@ -256,95 +342,90 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
   </div>
 </div></section>
 
-<!-- ═══ RESULTADOS ═══ -->
-<section><div class="wrap">
-  <div class="center reveal" style="margin-bottom:34px">
+<!-- RESULTADOS (dashboard animado) -->
+<section><div class="wrap"><div class="grid g2">
+  <div class="reveal">
     <p class="kicker">O que o dono vê no fim do mês</p>
     <h2>Resultado que se <span class="accent">vê em números.</span></h2>
+    <p class="sub">A página Resultados mostra, todo mês, o que a IA resolveu sozinha, a satisfação dos clientes e as horas de trabalho economizadas. Prova, não promessa.</p>
+    <div class="tags">
+      <span class="tag2"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> lembretes que reduzem faltas</span>
+      <span class="tag2"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> satisfação (CSAT) coletada automaticamente</span>
+    </div>
   </div>
-  <div class="grid g3">
-    <div class="card center stat reveal"><div class="n"><span class="count" data-to="78">0</span><span class="accent">%</span></div><div class="l">das conversas resolvidas só pela IA*</div></div>
-    <div class="card center stat reveal"><div class="n">~<span class="count" data-to="42">0</span>h</div><div class="l">de trabalho economizadas por mês*</div></div>
-    <div class="card center stat reveal"><div class="n"><span class="count" data-to="47" data-div="10">0</span><span style="font-size:.5em;color:var(--muted)"> / 5</span></div><div class="l">satisfação média dos clientes*</div></div>
+  <div class="reveal" data-dash>
+    <div class="window">
+      <div class="winbar"><span class="wd"></span><span class="wd"></span><span class="wd"></span><span class="wt">SuportFlow · Resultados — 30 dias</span></div>
+      <div class="dash">
+        <div class="kpis">
+          <div class="kpi"><div class="v"><span class="count" data-to="78">0</span><span class="accent">%</span></div><div class="t">resolvidas só pela IA</div></div>
+          <div class="kpi"><div class="v">~<span class="count" data-to="42">0</span>h</div><div class="t">economizadas no mês</div></div>
+          <div class="kpi"><div class="v"><span class="count" data-to="47" data-div="10">0</span><span style="font-size:11px;color:var(--muted)">/5</span></div><div class="t">satisfação</div></div>
+        </div>
+        <h5>Respostas da IA por dia</h5>
+        <div class="barchart"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:75%"></i><i style="--h:62%"></i><i style="--h:84%"></i><i style="--h:71%"></i><i style="--h:95%"></i></div>
+        <div class="donutrow">
+          <svg class="donut" width="66" height="66" viewBox="0 0 60 60"><circle class="track" cx="30" cy="30" r="26"/><circle class="val" cx="30" cy="30" r="26"/></svg>
+          <div class="donutlegend"><b>78%</b> das conversas encerradas<br>sem precisar de um operador</div>
+        </div>
+      </div>
+    </div>
   </div>
-  <p class="center reveal" style="font-size:11px;color:var(--muted);margin-top:16px">*Números ilustrativos de uma operação de demonstração; os seus aparecem no seu painel.</p>
-</div></section>
+</div></div></section>
 
-<!-- ═══ PLANOS ═══ -->
+<!-- PLANOS -->
 <section><div class="wrap">
-  <div class="center reveal" style="margin-bottom:36px">
-    <p class="kicker">Planos</p>
-    <h2>Menos que meio salário de atendente.<br>Trabalha como três.</h2>
-  </div>
+  <div class="center reveal" style="margin-bottom:36px"><p class="kicker">Planos</p><h2>Menos que meio salário de atendente.<br>Trabalha como três.</h2></div>
   <div class="grid g3">
-    <div class="plan reveal">
-      <h3>Starter</h3>
-      <div class="price">R$ 149<small>/mês</small></div>
-      <ul>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Canal: <b>somente WhatsApp</b></span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>IA por <b>texto</b></span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Agendamento, lembrete e CSAT</span></li>
-      </ul>
-    </div>
-    <div class="plan hot reveal">
-      <span class="tag">MAIS VENDIDO</span>
-      <h3>Pro</h3>
-      <div class="price">R$ 279<small>/mês</small></div>
-      <ul>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span><b>IA multimodal:</b> áudio e imagem</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>WhatsApp <b>+ Instagram</b></span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Chat ao vivo + fila + treino com catálogo</span></li>
-      </ul>
-    </div>
-    <div class="plan reveal">
-      <h3>Business</h3>
-      <div class="price">R$ 549<small>/mês</small></div>
-      <ul>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Tudo do Pro, ampliado</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>10 operadores · menus ilimitados</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Webhooks para o seu sistema</span></li>
-      </ul>
-    </div>
+    <div class="plan reveal"><h3>Starter</h3><div class="price">R$ 149<small>/mês</small></div><ul>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Canal: <b>somente WhatsApp</b></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>IA por <b>texto</b></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Agendamento, lembrete e CSAT</span></li></ul></div>
+    <div class="plan hot reveal"><span class="tag">MAIS VENDIDO</span><h3>Pro</h3><div class="price">R$ 279<small>/mês</small></div><ul>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span><b>IA multimodal:</b> áudio e imagem</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>WhatsApp <b>+ Instagram</b></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Chat ao vivo + fila + treino com catálogo</span></li></ul></div>
+    <div class="plan reveal"><h3>Business</h3><div class="price">R$ 549<small>/mês</small></div><ul>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Tudo do Pro, ampliado</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>10 operadores · menus ilimitados</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Webhooks para o seu sistema</span></li></ul></div>
   </div>
 </div></section>
 
-<!-- ═══ DEMOS POR SEGMENTO ═══ -->
+<!-- DEMOS -->
 <section><div class="wrap">
   <div class="center reveal" style="margin-bottom:30px">
-    <p class="kicker">Veja funcionando agora</p>
-    <h2>Entre numa <span class="accent">demonstração ao vivo.</span></h2>
+    <p class="kicker">Veja funcionando agora</p><h2>Entre numa <span class="accent">demonstração ao vivo.</span></h2>
     <p class="sub center">Sem cadastro, sem cartão. Escolha o mais parecido com o seu negócio:</p>
   </div>
   <div class="segs reveal">
-    <a class="seg" href="https://suportflow.floatech.app/auth/demo/clinica" target="_blank"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.2A4.8 4.8 0 0 0 12 5.5 4.8 4.8 0 0 0 2 8.8c0 2 1.5 3.7 3 5.2l7 6.8z"/></svg><span>Clínica</span><small>agendamento</small></a>
-    <a class="seg" href="https://suportflow.floatech.app/auth/demo/salao" target="_blank"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20"/></svg><span>Salão</span><small>agenda por profissional</small></a>
-    <a class="seg" href="https://suportflow.floatech.app/auth/demo/churrascaria" target="_blank"><svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg><span>Restaurante</span><small>pedidos e reservas</small></a>
-    <a class="seg" href="https://suportflow.floatech.app/auth/demo/festas" target="_blank"><svg viewBox="0 0 24 24"><path d="M5.8 11.3L2 22l10.7-3.79M4 3h.01M22 8h.01M15 2h.01M22 2l-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44"/></svg><span>Loja de Festas</span><small>encomendas</small></a>
-    <a class="seg" href="https://suportflow.floatech.app/auth/demo/assistencia" target="_blank"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Assistência</span><small>orçamentos e OS</small></a>
+    <a class="seg" href="https://suportflow.floatech.app/auth/demo/clinica" target="_blank"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.2A4.8 4.8 0 0 0 12 5.5 4.8 4.8 0 0 0 2 8.8c0 2 1.5 3.7 3 5.2l7 6.8z"/></svg><span>Clínica</span><small>agendamento</small><span class="live"><span class="dot" style="width:5px;height:5px"></span> ao vivo</span></a>
+    <a class="seg" href="https://suportflow.floatech.app/auth/demo/salao" target="_blank"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20"/></svg><span>Salão</span><small>agenda</small><span class="live"><span class="dot" style="width:5px;height:5px"></span> ao vivo</span></a>
+    <a class="seg" href="https://suportflow.floatech.app/auth/demo/churrascaria" target="_blank"><svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg><span>Restaurante</span><small>pedidos</small><span class="live"><span class="dot" style="width:5px;height:5px"></span> ao vivo</span></a>
+    <a class="seg" href="https://suportflow.floatech.app/auth/demo/festas" target="_blank"><svg viewBox="0 0 24 24"><path d="M5.8 11.3L2 22l10.7-3.79M4 3h.01M22 8h.01M15 2h.01M22 2l-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44"/></svg><span>Loja de Festas</span><small>encomendas</small><span class="live"><span class="dot" style="width:5px;height:5px"></span> ao vivo</span></a>
+    <a class="seg" href="https://suportflow.floatech.app/auth/demo/assistencia" target="_blank"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Assistência</span><small>orçamentos</small><span class="live"><span class="dot" style="width:5px;height:5px"></span> ao vivo</span></a>
   </div>
 </div></section>
 
-<!-- ═══ CTA FINAL ═══ -->
-<section><div class="wrap">
-  <div class="final reveal">
-    <p class="kicker">Pronto para começar?</p>
-    <h2>Sua IA no ar em <span class="accent">10 minutos.</span></h2>
-    <p class="sub center" style="margin-top:12px">Eu monto a sua com as informações do seu negócio, você testa grátis essa semana e me diz. Sem cartão, sem compromisso.</p>
-    <div class="cta-row" style="justify-content:center">
-      <a class="btn btn-primary wa-link" href="https://wa.me/557799482503?text=Quero%20montar%20minha%20IA%20no%20WhatsApp%20com%20o%20SuportFlow">
-        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>
-        Falar no WhatsApp agora
-      </a>
-    </div>
+<!-- CTA FINAL -->
+<section><div class="wrap"><div class="final reveal">
+  <p class="kicker">Pronto para começar?</p>
+  <h2>Sua IA no ar em <span class="accent">10 minutos.</span></h2>
+  <p class="sub center" style="margin-top:12px">Eu monto a sua com as informações do seu negócio, você testa grátis essa semana e me diz. Sem cartão, sem compromisso.</p>
+  <div class="cta-row" style="justify-content:center">
+    <a class="btn btn-primary" href="https://wa.me/557799482503?text=Quero%20montar%20minha%20IA%20no%20WhatsApp%20com%20o%20SuportFlow">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>
+      Falar no WhatsApp agora
+    </a>
   </div>
-</div></section>
+</div></div></section>
 
 <footer>
-  <div class="footbrand"><svg viewBox="0 0 64 64"><use href="#menisco"/></svg><span>floatech</span></div>
+  <a href="https://floatech.app" target="_blank"><img src="floatech-logo.png" alt="Floatech"></a>
   <div>Sua empresa em fluxo. · SuportFlow — atendimento com IA no WhatsApp e Instagram</div>
 </footer>
 
-<a class="float-wa wa-link" href="https://wa.me/557799482503?text=Quero%20saber%20mais%20sobre%20o%20SuportFlow">
+<a class="float-wa" href="https://wa.me/557799482503?text=Quero%20saber%20mais%20sobre%20o%20SuportFlow">
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>
   WhatsApp
 </a>
@@ -354,17 +435,31 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-// chat anima quando o hero aparece
-(function(){
-  const items=[...document.querySelectorAll('#chat .msg')];
-  let t=500;items.forEach(el=>{setTimeout(()=>el.classList.add('show'),t);t+=850});
-})();
+// chat: anima em sequência quando entra na tela (uma vez), com transcrição digitando
+function typewrite(el,timers){
+  const text=el.dataset.type||'';el.innerHTML='<span class="caret"></span>';let k=0;
+  (function step(){if(k<=text.length){el.innerHTML=text.slice(0,k)+'<span class="caret"></span>';k++;timers.push(setTimeout(step,26))}else{el.textContent=text}})();
+}
+function playChat(chat){
+  const timers=[];const items=[...chat.children];let t=450;
+  items.forEach(el=>{
+    if(el.classList.contains('typing')){
+      timers.push(setTimeout(()=>el.classList.add('show'),t));t+=1000;
+      timers.push(setTimeout(()=>el.classList.remove('show'),t));
+    }else{
+      const tw=el.querySelector('[data-type]');const ex=el.querySelector('.extract');
+      timers.push(setTimeout(()=>{el.classList.add('show');if(tw)timers.push(setTimeout(()=>typewrite(tw,timers),650));},t));
+      t+=tw?2700:(ex?3300:850);
+    }
+  });
+}
+const chatIO=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){playChat(e.target);chatIO.unobserve(e.target)}}),{threshold:.35});
+document.querySelectorAll('[data-chat]').forEach(el=>chatIO.observe(el));
 
-// contadores
+// contadores (dispara junto com a seção Resultados)
 const cio=new IntersectionObserver((es)=>es.forEach(e=>{
   if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.to,div=+(el.dataset.div||1),t0=performance.now();
-  (function tick(t){const p=Math.min(1,(t-t0)/1200),v=to*(1-Math.pow(1-p,3));
-    el.textContent=div>1?(v/div).toFixed(1).replace('.',','):Math.round(v);if(p<1)requestAnimationFrame(tick)})(t0);
+  (function tick(t){const p=Math.min(1,(t-t0)/1200),v=to*(1-Math.pow(1-p,3));el.textContent=div>1?(v/div).toFixed(1).replace('.',','):Math.round(v);if(p<1)requestAnimationFrame(tick)})(t0);
   cio.unobserve(el);
 }),{threshold:.6});
 document.querySelectorAll('.count').forEach(el=>cio.observe(el));
