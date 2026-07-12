@@ -107,7 +107,7 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rg
 .msg.show .wave i{animation:wv 1s ease-in-out infinite alternate}
 @keyframes wv{from{transform:scaleY(.5)}to{transform:scaleY(1)}}
 .ia-label{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-top:9px;opacity:0;transition:opacity .4s}
-.msg.show .ia-label{opacity:.9}
+.msg.show .ia-label,.ia-label.show{opacity:.9}
 .ia-label .dot{width:5px;height:5px}
 .transcricao{display:block;font-size:11.5px;color:var(--muted);border-left:2px solid var(--line);padding:5px 9px;margin-top:6px;font-style:italic;min-height:30px}
 .caret{display:inline-block;width:1px;height:11px;background:var(--cyan);vertical-align:-1px;animation:pulse 1s infinite}
@@ -125,6 +125,20 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rg
 .exchip svg{width:11px;height:11px;stroke:var(--cyan);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .msg.show .exchip{opacity:1;transform:none}
 .msg.show .exchip:nth-child(1){transition-delay:2.2s}.msg.show .exchip:nth-child(2){transition-delay:2.5s}.msg.show .exchip:nth-child(3){transition-delay:2.8s}
+
+/* cobrança PIX no chat */
+.pixcard{display:block;background:#F5F6F7;color:#141519;border-radius:10px;padding:11px 12px;font-size:11px;line-height:1.5;width:225px;max-width:100%}
+.pixcard .pixh{display:flex;align-items:center;gap:7px;font-weight:700;font-size:11px;margin-bottom:6px}
+.pixcard .pixh svg{width:14px;height:14px;stroke:#0B8A6B;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pixcard .pixval{font-family:var(--font-d);font-size:20px;font-weight:700;letter-spacing:-.02em}
+.pixcard .pixdesc{color:#5B5E66;font-size:10px;margin-top:1px}
+.pixcard .cc{margin-top:8px;font-family:monospace;font-size:8.5px;background:#E7E9ED;border-radius:6px;padding:6px 8px;word-break:break-all;color:#3A3D44}
+/* atendente híbrido: nota de sistema + balão do operador humano */
+.sysnote{align-self:center;display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:600;color:var(--cyan);background:rgba(0,229,192,.08);border:1px solid rgba(0,229,192,.22);padding:5px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.4s ease}
+.sysnote.show{opacity:1;transform:none}
+.sysnote svg{width:12px;height:12px;stroke:var(--cyan);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.msg.op{align-self:flex-end;background:linear-gradient(135deg,#1E6FB8,#155A97);color:#fff;border-bottom-right-radius:5px}
+.msg.op .who{color:#BFE3FF}
 
 /* ═══ Dashboard (Resultados) ═══ */
 .dash{padding:18px 18px 20px}
@@ -337,6 +351,9 @@ footer img{height:26px;margin-bottom:10px;opacity:.9}
       <tr><td class="lbl">Conhecimento</td><td class="no">Menu engessado</td><td class="yes">Treinado com o seu negócio</td></tr>
       <tr><td class="lbl">Agendamento</td><td class="no">Só anota o recado</td><td class="yes">Marca, confere vaga e lembra</td></tr>
       <tr><td class="lbl">Cliente irritado</td><td class="no">Preso no loop</td><td class="yes">Chama sua equipe na hora</td></tr>
+      <tr><td class="lbl">Falar com humano</td><td class="no">Não existe</td><td class="yes">Você assume com um clique</td></tr>
+      <tr><td class="lbl">Cobrar por PIX</td><td class="no">Manda você conferir o banco</td><td class="yes">Cobra no chat e confirma sozinho</td></tr>
+      <tr><td class="lbl">Instagram</td><td class="no">Só WhatsApp</td><td class="yes">WhatsApp e Instagram Direct</td></tr>
       <tr><td class="lbl">Resultado</td><td class="no">Nenhuma métrica</td><td class="yes">Painel de ROI mensal</td></tr>
     </table>
   </div>
@@ -373,6 +390,62 @@ footer img{height:26px;margin-bottom:10px;opacity:.9}
   </div>
 </div></div></section>
 
+<!-- ATENDENTE HÍBRIDO (IA + você) -->
+<section><div class="wrap"><div class="grid g2">
+  <div class="reveal">
+    <p class="kicker">IA + humano, sem fricção</p>
+    <h2>Não é um chatbot.<br>É um atendente <span class="accent">híbrido.</span></h2>
+    <p class="sub">A IA resolve sozinha a maior parte das conversas. Quando o cliente pede uma pessoa — ou o assunto é sensível — ela passa o bastão pra você, com o histórico inteiro na tela. Você assume com um clique, responde, e devolve pra IA quando quiser.</p>
+    <div class="tags">
+      <span class="tag2"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> assuma a conversa com um clique</span>
+      <span class="tag2"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> fila com prioridade: pagamento, urgência, cliente irritado</span>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="window">
+      <div class="winbar"><span class="wd"></span><span class="wd"></span><span class="wd"></span><span class="wt">SuportFlow · Conversas</span><span class="winlive"><span class="dot"></span> ao vivo</span></div>
+      <div class="chathead"><span class="avatarc">M</span><span><span class="cn">Marcos</span><br><span class="cp">@marcos · Instagram</span></span>
+        <span class="stchip"><svg viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>IA</span></div>
+      <div class="chat" data-chat>
+        <div class="msg in"><span class="who">Cliente</span>Prefiro falar com uma pessoa, é sobre uma cobrança errada 😟</div>
+        <div class="sysnote"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg> IA passou para a fila · prioridade: atendimento humano</div>
+        <div class="msg op"><span class="who">Você · operador</span>Oi, Marcos, aqui é o Wesley. Vi seu histórico todo — já estou olhando sua cobrança. 👋<span class="msgfoot"><span class="ticks">✓✓</span></span></div>
+        <div class="msg in"><span class="who">Cliente</span>Ah, que ótimo, obrigado! 🙏</div>
+      </div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- COBRANÇA PIX NO CHAT -->
+<section><div class="wrap"><div class="grid g2">
+  <div class="reveal" style="order:2">
+    <p class="kicker">Receba dentro da conversa</p>
+    <h2>Cobre por PIX <span class="accent">no próprio chat.</span></h2>
+    <p class="sub">Gere a cobrança em um clique, o cliente paga o copia-e-cola e o sistema confirma sozinho — sem você conferir o extrato do banco. O dinheiro cai <b style="color:var(--ink)">direto na sua conta</b> do Mercado Pago: a plataforma não intermedia o seu dinheiro.</p>
+    <div class="tags">
+      <span class="tag2"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> confirmação automática, validada no Mercado Pago</span>
+      <span class="tag2"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> a sua chave fica criptografada — só você recebe</span>
+    </div>
+  </div>
+  <div class="reveal" style="order:1">
+    <div class="window">
+      <div class="winbar"><span class="wd"></span><span class="wd"></span><span class="wd"></span><span class="wt">SuportFlow · Conversas</span><span class="winlive"><span class="dot"></span> ao vivo</span></div>
+      <div class="chat" data-chat>
+        <div class="msg out"><span class="who">IA · SuportFlow</span>Perfeito! Fica <b>R$ 90,00</b> a diária de aluguel do painel de LED. Vou gerar seu PIX. 💳<span class="msgfoot"><span class="ticks">✓✓</span></span></div>
+        <div class="msg out"><span class="who">Cobrança gerada · PIX</span>
+          <span class="pixcard"><span class="pixh"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Cobrança PIX</span>
+          <span class="pixval">R$ 90,00</span><span class="pixdesc">Aluguel painel de LED · 1 diária</span>
+          <span class="cc">00020126360014BR.GOV.BCB.PIX0114+5577...5204000053039865802BR6009SAO PAULO62070503***6304A1B2</span></span>
+        </div>
+        <div class="msg in"><span class="who">Cliente</span>Paguei agora! ✅</div>
+        <div class="typing"><i></i><i></i><i></i></div>
+        <span class="ia-label" style="align-self:flex-end;margin-right:4px"><span class="dot"></span> confirmando no Mercado Pago</span>
+        <div class="msg out"><span class="who">IA · SuportFlow</span>Pagamento de R$ 90,00 confirmado! ✅ Obrigado — já reservei seu painel.<span class="msgfoot"><span class="ticks">✓✓</span></span></div>
+      </div>
+    </div>
+  </div>
+</div></div></section>
+
 <!-- PLANOS -->
 <section><div class="wrap">
   <div class="center reveal" style="margin-bottom:36px"><p class="kicker">Planos</p><h2>Menos que meio salário de atendente.<br>Trabalha como três.</h2></div>
@@ -380,7 +453,8 @@ footer img{height:26px;margin-bottom:10px;opacity:.9}
     <div class="plan reveal"><h3>Starter</h3><div class="price">R$ 149<small>/mês</small></div><ul>
       <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Canal: <b>somente WhatsApp</b></span></li>
       <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>IA por <b>texto</b></span></li>
-      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Agendamento, lembrete e CSAT</span></li></ul></div>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Agendamento, lembrete e CSAT</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Cobrança <b>PIX no chat</b></span></li></ul></div>
     <div class="plan hot reveal"><span class="tag">MAIS VENDIDO</span><h3>Pro</h3><div class="price">R$ 279<small>/mês</small></div><ul>
       <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span><b>IA multimodal:</b> áudio e imagem</span></li>
       <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>WhatsApp <b>+ Instagram</b></span></li>
